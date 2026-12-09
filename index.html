@@ -143,7 +143,7 @@
   <!-- 1. Intro -->
   <section class="screen active" id="s-intro">
     <div class="emoji-big">💌</div>
-    <h1>Привет, <span class="hl" id="nameSpot">солнышко</span>!</h1>
+    <h1>Привет, <span class="hl" id="nameSpot">Алина</span>!</h1>
     <p class="sub">У меня есть к тебе один очень-очень важный вопрос…</p>
     <button class="btn wide" onclick="go('s-ask')">Какой? 👀</button>
   </section>
@@ -152,7 +152,7 @@
   <section class="screen" id="s-ask">
     <div class="emoji-big" id="askEmoji">🥺</div>
     <h1>Пойдёшь со мной <span class="hl">на свидание?</span></h1>
-    <p class="sub">Обещаю, будет очень классно 💫</p>
+    <p class="sub">Хотел бы пригласить тебя на свидание. Предлагаю вместе сходить покушать пасту и суши, провести время вдвоём и просто хорошо отдохнуть. Как тебе такая идея? 💫</p>
     <div class="yn">
       <button class="btn" id="yesBtn">Да! 💖</button>
       <button class="btn ghost" id="noBtn">Нет</button>
@@ -173,7 +173,7 @@
     <button class="back" onclick="go('s-yay')">‹</button>
     <div class="steps"><i class="on"></i><i></i><i></i></div>
     <h1 style="margin-top:4px">Куда пойдём? 💭</h1>
-    <p class="sub" style="margin-bottom:14px">Выбирай что душе угодно</p>
+    <p class="sub" style="margin-bottom:14px">Паста, суши или и то и другое? 😋</p>
     <div class="grid" id="places"></div>
     <div class="custom-wrap" id="customWrap">
       <input class="field" id="customPlace" maxlength="60" placeholder="Напиши своё место ✍️">
@@ -220,7 +220,7 @@
 /* ============ НАСТРОЙКИ ============ */
 const CONFIG = {
   // Имя девушки (можно также передать в ссылке: ?name=Аня)
-  name: "солнышко",
+  name: "Алина",
   // Канал уведомлений ntfy.sh — подпишись на него в приложении ntfy
   ntfyTopic: "svidanie-rxishj6ab8",
 };
@@ -231,14 +231,10 @@ const herName = (params.get("name") || CONFIG.name).slice(0, 30);
 document.getElementById("nameSpot").textContent = herName;
 
 const PLACES = [
-  { e:"☕", t:"Уютное кафе",    d:"кофе и десерты" },
-  { e:"🎬", t:"Кино",           d:"попкорн и фильм" },
-  { e:"🍝", t:"Ресторан",       d:"вкусный ужин" },
-  { e:"⛸️", t:"Каток",          d:"держимся за руки" },
-  { e:"🌃", t:"Прогулка",       d:"по ночному городу" },
-  { e:"🎳", t:"Боулинг",        d:"кто кого?" },
-  { e:"🍣", t:"Суши",           d:"роллы и болтовня" },
-  { e:"✨", t:"Свой вариант",   d:"удиви меня", custom:true },
+  { e:"🍝", t:"Паста",            d:"итальянский ресторан" },
+  { e:"🍣", t:"Суши",             d:"роллы и болтовня" },
+  { e:"🍝🍣", t:"И то и другое",  d:"паста + суши" },
+  { e:"✨", t:"Свой вариант",     d:"предложи место", custom:true },
 ];
 const state = { place:null, day:null, time:null };
 
